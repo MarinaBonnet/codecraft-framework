@@ -1,0 +1,27 @@
+{
+  "name": "bibliotheque",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "sass scss/main.scss assets/css/main.css && vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MarinaBonnet/codecraft-framework.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/MarinaBonnet/codecraft-framework/issues"
+  },
+  "homepage": "https://github.com/MarinaBonnet/codecraft-framework#readme",
+  "description": "",
+  "devDependencies": {
+    "sass": "^1.106.0",
+    "vite": "^8.3.5"
+  }
+}

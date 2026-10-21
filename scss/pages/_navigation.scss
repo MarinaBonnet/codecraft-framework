@@ -1,12 +1,13 @@
+@use "../abstracts/variables_framework" as *;
 /* ======================================
-   HUB - CODE & CRAFT
+   BASE
 ====================================== */
-
-body.hub {
+.hub {
   margin: 0;
   font-family: system-ui, sans-serif;
-  background: #f8fafc;
-  color: #1e293b;
+
+  background: $bg-primary;
+  color: $text-primary;
 }
 
 /* ======================================
@@ -14,30 +15,66 @@ body.hub {
 ====================================== */
 
 .hub__header {
+  position: relative;
+
   padding: 5rem 2rem;
+
   text-align: center;
 
-  background: linear-gradient(135deg, #ee0a97, #8b5cf6);
+  background: $gradient-header;
 
-  color: white;
+  color: $text-primary;
+
+  overflow: hidden;
+}
+
+.hub__header::before {
+  content: "";
+
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  top: -150px;
+  left: -150px;
+
+  background: rgba(108, 77, 255, 0.3);
+
+  filter: blur(150px);
+
+  pointer-events: none;
 }
 
 .hub__title {
+  position: relative;
+
   margin: 0;
+
   font-size: clamp(2.5rem, 5vw, 4rem);
+
+  text-shadow: $glow-primary;
 }
 
 .hub__subtitle {
+  position: relative;
+
   margin-top: 1rem;
+
   font-size: 1.2rem;
-  opacity: 0.9;
+
+  color: $text-secondary;
 }
 
 .hub__actions {
   display: flex;
+
   justify-content: center;
+
   gap: 1rem;
+
   margin-top: 2rem;
+
   flex-wrap: wrap;
 }
 
@@ -47,27 +84,36 @@ body.hub {
 
 .hub__btn {
   display: inline-block;
+
   padding: 0.9rem 1.8rem;
 
-  border-radius: 12px;
+  border-radius: $radius-md;
 
-  text-decoration: none;
+  background: $gradient-primary;
+
+  color: $text-primary;
+
   font-weight: 600;
 
-  background: white;
-  color: #111827;
+  text-decoration: none;
 
-  transition: 0.3s ease;
+  box-shadow: $glow-primary;
+
+  transition: all 0.3s ease;
 }
 
 .hub__btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 .hub__btn--secondary {
-  background: rgba(255, 255, 255, 0.15);
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+
+  border: 1px solid $border-color;
+
+  color: $text-primary;
+
+  box-shadow: none;
 }
 
 /* ======================================
@@ -75,35 +121,45 @@ body.hub {
 ====================================== */
 
 .hub__nav {
-  background: white;
-
   position: sticky;
+
   top: 0;
 
   z-index: 100;
 
-  border-bottom: 1px solid #e2e8f0;
+  backdrop-filter: blur(12px);
+
+  background: rgba(5, 5, 5, 0.85);
+
+  border-bottom: 1px solid $border-color;
 }
 
 .hub__nav-list {
   display: flex;
+
   justify-content: center;
+
   gap: 2rem;
 
-  margin: 0;
-  padding: 1rem;
-
   list-style: none;
+
+  margin: 0;
+
+  padding: 1rem;
 }
 
 .hub__nav-link {
+  color: $text-secondary;
+
   text-decoration: none;
-  color: #334155;
+
   font-weight: 600;
+
+  transition: 0.3s;
 }
 
 .hub__nav-link:hover {
-  color: #ee0a97;
+  color: $primary-light;
 }
 
 /* ======================================
@@ -112,32 +168,50 @@ body.hub {
 
 .hub__stats {
   max-width: 1200px;
+
   margin: 4rem auto;
 
   padding: 0 2rem;
 
   display: grid;
+
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 
   gap: 1.5rem;
 }
 
 .hub__stat-card {
-  background: white;
+  background: $bg-card;
+
+  border: 1px solid $border-color;
+
+  border-radius: $radius-lg;
 
   padding: 2rem;
 
-  border-radius: 16px;
-
   text-align: center;
 
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: $shadow-card;
+
+  transition: all 0.3s ease;
+}
+
+.hub__stat-card:hover {
+  transform: translateY(-4px);
+
+  border-color: $primary;
+
+  box-shadow:
+    0 0 20px rgba(108, 77, 255, 0.25),
+    0 10px 35px rgba(0, 0, 0, 0.5);
 }
 
 .hub__stat-card h3 {
   margin: 0;
+
+  color: $primary-light;
+
   font-size: 2rem;
-  color: #ee0a97;
 }
 
 /* ======================================
@@ -154,16 +228,18 @@ body.hub {
 
 .hub__section h2 {
   margin-bottom: 2rem;
+
   font-size: 2rem;
 }
 
 .hub__section-description {
   margin-bottom: 2rem;
-  color: #64748b;
+
+  color: $text-muted;
 }
 
 /* ======================================
-   GRILLE
+   GRID
 ====================================== */
 
 .hub__grid {
@@ -179,28 +255,44 @@ body.hub {
 ====================================== */
 
 .hub__card {
-  background: white;
+  background: $bg-card;
+
+  border: 1px solid $border-color;
+
+  border-radius: $radius-lg;
 
   padding: 1.5rem;
 
-  border-radius: 16px;
+  box-shadow: $shadow-card;
 
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-
-  transition: 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .hub__card:hover {
   transform: translateY(-4px);
+
+  border-color: $primary;
+
+  box-shadow:
+    0 0 20px rgba(108, 77, 255, 0.2),
+    0 10px 35px rgba(0, 0, 0, 0.6);
 }
 
 .hub__card h3 {
   margin-top: 0;
+
+  color: $text-primary;
+}
+
+.hub__card p {
+  color: $text-secondary;
 }
 
 .hub__card a {
-  color: #ee0a97;
+  color: $primary-light;
+
   text-decoration: none;
+
   font-weight: 600;
 }
 
@@ -209,25 +301,29 @@ body.hub {
 ====================================== */
 
 .hub__updates {
-  background: white;
+  background: $bg-card;
+
+  border: 1px solid $border-color;
+
+  border-radius: $radius-lg;
 
   padding: 2rem;
 
-  border-radius: 16px;
-
   list-style: none;
 
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: $shadow-card;
 }
 
 .hub__updates li {
-  padding: 0.75rem 0;
+  padding: 1rem 0;
 
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid $border-color;
+
+  color: $text-secondary;
 }
 
 .hub__updates li:last-child {
-  border-bottom: none;
+  border-bottom: 0;
 }
 
 /* ======================================
@@ -235,13 +331,15 @@ body.hub {
 ====================================== */
 
 .hub__footer {
-  text-align: center;
+  margin-top: 5rem;
 
   padding: 3rem 2rem;
 
-  margin-top: 5rem;
+  text-align: center;
 
-  background: #111827;
+  background: #080808;
 
-  color: white;
+  border-top: 1px solid $border-color;
+
+  color: $text-secondary;
 }

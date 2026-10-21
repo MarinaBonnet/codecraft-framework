@@ -1,4 +1,20 @@
 @charset "UTF-8";
+/* ======================================
+   DESIGN TOKENS - CODE & CRAFT
+====================================== */
+/*.btn-primary {
+  background: $gradient-primary;
+  color: $color-text-primary;
+  border-radius: $radius-lg;
+  box-shadow: $glow-primary;
+  border: none;
+  padding: 12px 24px;
+
+  &:hover {
+    background: $color-primary-hover;
+  }
+}
+  */
 .nav {
   padding: 1rem;
   position: relative;
@@ -694,34 +710,51 @@
 }
 
 /* ======================================
-   HUB - CODE & CRAFT
+   BASE
 ====================================== */
-body.hub {
+.hub {
   margin: 0;
   font-family: system-ui, sans-serif;
-  background: #f8fafc;
-  color: #1e293b;
+  background: #050505;
+  color: #ffffff;
 }
 
 /* ======================================
    HEADER
 ====================================== */
 .hub__header {
+  position: relative;
   padding: 5rem 2rem;
   text-align: center;
-  background: linear-gradient(135deg, #ee0a97, #8b5cf6);
-  color: white;
+  background: linear-gradient(135deg, #1b103d, #050505);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.hub__header::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  top: -150px;
+  left: -150px;
+  background: rgba(108, 77, 255, 0.3);
+  filter: blur(150px);
+  pointer-events: none;
 }
 
 .hub__title {
+  position: relative;
   margin: 0;
   font-size: clamp(2.5rem, 5vw, 4rem);
+  text-shadow: 0 0 15px rgba(108, 77, 255, 0.45);
 }
 
 .hub__subtitle {
+  position: relative;
   margin-top: 1rem;
   font-size: 1.2rem;
-  opacity: 0.9;
+  color: #b8b8c5;
 }
 
 .hub__actions {
@@ -739,51 +772,55 @@ body.hub {
   display: inline-block;
   padding: 0.9rem 1.8rem;
   border-radius: 12px;
-  text-decoration: none;
+  background: linear-gradient(135deg, #6c4dff, #5f6fff);
+  color: #ffffff;
   font-weight: 600;
-  background: white;
-  color: #111827;
-  transition: 0.3s ease;
+  text-decoration: none;
+  box-shadow: 0 0 15px rgba(108, 77, 255, 0.45);
+  transition: all 0.3s ease;
 }
 
 .hub__btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 .hub__btn--secondary {
-  background: rgba(255, 255, 255, 0.15);
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  box-shadow: none;
 }
 
 /* ======================================
    NAVIGATION
 ====================================== */
 .hub__nav {
-  background: white;
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid #e2e8f0;
+  backdrop-filter: blur(12px);
+  background: rgba(5, 5, 5, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .hub__nav-list {
   display: flex;
   justify-content: center;
   gap: 2rem;
+  list-style: none;
   margin: 0;
   padding: 1rem;
-  list-style: none;
 }
 
 .hub__nav-link {
+  color: #b8b8c5;
   text-decoration: none;
-  color: #334155;
   font-weight: 600;
+  transition: 0.3s;
 }
 
 .hub__nav-link:hover {
-  color: #ee0a97;
+  color: #8f7bff;
 }
 
 /* ======================================
@@ -799,17 +836,25 @@ body.hub {
 }
 
 .hub__stat-card {
-  background: white;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
   padding: 2rem;
-  border-radius: 16px;
   text-align: center;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.hub__stat-card:hover {
+  transform: translateY(-4px);
+  border-color: #6c4dff;
+  box-shadow: 0 0 20px rgba(108, 77, 255, 0.25), 0 10px 35px rgba(0, 0, 0, 0.5);
 }
 
 .hub__stat-card h3 {
   margin: 0;
+  color: #8f7bff;
   font-size: 2rem;
-  color: #ee0a97;
 }
 
 /* ======================================
@@ -828,11 +873,11 @@ body.hub {
 
 .hub__section-description {
   margin-bottom: 2rem;
-  color: #64748b;
+  color: #7a7a8a;
 }
 
 /* ======================================
-   GRILLE
+   GRID
 ====================================== */
 .hub__grid {
   display: grid;
@@ -844,23 +889,31 @@ body.hub {
    CARTES
 ====================================== */
 .hub__card {
-  background: white;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
   padding: 1.5rem;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  transition: 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
 }
 
 .hub__card:hover {
   transform: translateY(-4px);
+  border-color: #6c4dff;
+  box-shadow: 0 0 20px rgba(108, 77, 255, 0.2), 0 10px 35px rgba(0, 0, 0, 0.6);
 }
 
 .hub__card h3 {
   margin-top: 0;
+  color: #ffffff;
+}
+
+.hub__card p {
+  color: #b8b8c5;
 }
 
 .hub__card a {
-  color: #ee0a97;
+  color: #8f7bff;
   text-decoration: none;
   font-weight: 600;
 }
@@ -869,31 +922,34 @@ body.hub {
    UPDATES
 ====================================== */
 .hub__updates {
-  background: white;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
   padding: 2rem;
-  border-radius: 16px;
   list-style: none;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 .hub__updates li {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid #e2e8f0;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #b8b8c5;
 }
 
 .hub__updates li:last-child {
-  border-bottom: none;
+  border-bottom: 0;
 }
 
 /* ======================================
    FOOTER
 ====================================== */
 .hub__footer {
-  text-align: center;
-  padding: 3rem 2rem;
   margin-top: 5rem;
-  background: #111827;
-  color: white;
+  padding: 3rem 2rem;
+  text-align: center;
+  background: #080808;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #b8b8c5;
 }
 
 /*# sourceMappingURL=main.css.map */

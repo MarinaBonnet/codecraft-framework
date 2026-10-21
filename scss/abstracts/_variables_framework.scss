@@ -1,0 +1,48 @@
+/* ======================================
+   DESIGN TOKENS - CODE & CRAFT
+====================================== */
+
+// Backgrounds
+$bg-primary: #050505;
+$bg-secondary: #0d0d12;
+$bg-card: #141414;
+$bg-card-hover: #1c1c24;
+
+// Brand
+$primary: #6c4dff;
+$primary-light: #8f7bff;
+$primary-dark: #4c37c7;
+
+// Accent
+$accent-blue: #5f6fff;
+$accent-purple: #7a3cff;
+
+// Text
+$text-primary: #ffffff;
+$text-secondary: #b8b8c5;
+$text-muted: #7a7a8a;
+
+// Borders
+$border-color: rgba(255, 255, 255, 0.08);
+$border-hover: rgba(255, 255, 255, 0.15);
+
+// States
+$success: #3fd98e;
+$error: #ff5b6a;
+$warning: #ffc857;
+
+// Gradients
+$gradient-primary: linear-gradient(135deg, #6c4dff, #5f6fff);
+
+$gradient-header: linear-gradient(135deg, #1b103d, #050505);
+
+// Radius
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 20px;
+$radius-xl: 28px;
+
+// Glow
+$glow-primary: 0 0 15px rgba(108, 77, 255, 0.45);
+
+$shadow-card: 0 10px 30px rgba(0, 0, 0, 0.5);

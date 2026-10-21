@@ -1,3 +1,4 @@
+@use "./variables_framework";
 // ===============================
 // MIXINS GLOBAUX
 // ===============================
@@ -24,6 +25,19 @@
 }
 
 // Bouton
+/*.btn-primary {
+  background: $gradient-primary;
+  color: $color-text-primary;
+  border-radius: $radius-lg;
+  box-shadow: $glow-primary;
+  border: none;
+  padding: 12px 24px;
+
+  &:hover {
+    background: $color-primary-hover;
+  }
+}
+  */
 @mixin button($bg, $color: $color-white) {
   background: $bg;
   color: $color;
