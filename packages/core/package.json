@@ -1,0 +1,25 @@
+{
+  "name": "@codecraft/core",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Bibliothèque de composants réutilisables Code&Craft",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/js/index.js"
+    },
+    "./style.css": "./dist/css/codecraft.css"
+  },
+  "scripts": {
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "sass src/scss/index.scss dist/css/codecraft.css",
+    "build:js": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^8.3.5"
+  }
+}

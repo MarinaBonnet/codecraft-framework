@@ -1,25 +1,16 @@
 {
-  "name": "bibliotheque",
+  "name": "codecraft-framework",
   "version": "1.0.0",
-  "main": "index.js",
+  "private": true,
+  "workspaces": [
+    "packages/core",
+    "website"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "vite",
-    "build": "sass scss/main.scss assets/css/main.css && vite build",
-    "preview": "vite preview"
+    "dev": "npm run dev --workspace=@codecraft/website",
+    "build": "npm run build --workspaces --if-present",
+    "audit": "npm audit"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/MarinaBonnet/codecraft-framework.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/MarinaBonnet/codecraft-framework/issues"
-  },
-  "homepage": "https://github.com/MarinaBonnet/codecraft-framework#readme",
-  "description": "",
   "devDependencies": {
     "sass": "^1.106.0",
     "vite": "^8.3.5"

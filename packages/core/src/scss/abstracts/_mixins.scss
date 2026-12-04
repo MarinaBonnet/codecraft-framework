@@ -1,0 +1,34 @@
+// ======================================
+// MIXINS — CODE&CRAFT CORE
+// ======================================
+
+// Flexbox
+@mixin flex($align: center, $justify: center, $direction: row) {
+  display: flex;
+  align-items: $align;
+  justify-content: $justify;
+  flex-direction: $direction;
+}
+
+// Typographie fluide
+@mixin fluid-text($max, $min) {
+  font-size: clamp($min, 2vw, $max);
+}
+
+// Conteneur responsive
+@mixin container($max-width: 1200px, $padding: 1rem) {
+  width: 100%;
+  max-width: $max-width;
+  margin: 0 auto;
+  padding-inline: $padding;
+}
+
+// Thème configurable
+@mixin theme($bg, $text) {
+  background-color: $bg;
+  color: $text;
+
+  a {
+    color: $text;
+  }
+}
